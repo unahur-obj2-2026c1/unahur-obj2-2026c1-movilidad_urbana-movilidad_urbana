@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import ar.edu.unahur.obj2.uml.alquileres.Alquiler;
+import ar.edu.unahur.obj2.uml.usuarios.Usuario;
 import ar.edu.unahur.obj2.uml.vehiculos.Vehiculo;
 
 public class SistemaMovilidadUrbana {
@@ -29,11 +30,11 @@ public class SistemaMovilidadUrbana {
         return vehiculosDisponibles;
     }
 
-    public void alquilar(Vehiculo unVehiculo, String fechaInicio, String fechaFin) {
+    public void alquilar(Usuario unUsuario, Vehiculo unVehiculo, String fechaInicio, String fechaFin) {
         if (unVehiculo.getEstaDisponible()) {
             unVehiculo.cambiarEstado();
             this.vehiculosDisponibles.remove(unVehiculo);
-            this.alquileres.add(new Alquiler(fechaInicio, fechaFin));
+            this.alquileres.add(new Alquiler(fechaInicio, fechaFin, unUsuario, unVehiculo));
         } else {
             throw new RuntimeException("El vehículo no está disponible para alquilar.");
         }

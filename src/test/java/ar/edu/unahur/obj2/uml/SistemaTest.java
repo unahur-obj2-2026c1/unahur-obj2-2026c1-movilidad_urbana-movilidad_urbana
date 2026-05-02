@@ -50,4 +50,4 @@ public class SistemaTest {
         assert sistema.getAlquileres().stream().anyMatch(alquiler -> alquiler.getTipoVehiculo().equals(bicicleta) && alquiler.getUsuario().equals(nacho));
     }
 }
-    }
+    

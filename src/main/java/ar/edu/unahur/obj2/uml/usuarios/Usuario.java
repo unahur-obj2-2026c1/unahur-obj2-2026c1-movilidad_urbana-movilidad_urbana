@@ -21,7 +21,7 @@ public class Usuario {
     }
 
     public void alquilarVehiculo(Vehiculo unVehiculo, String fechaInicio, String fechaFin) {
-        SistemaMovilidadUrbana.getInstancia().alquilar(unVehiculo, fechaInicio, fechaFin);
+        SistemaMovilidadUrbana.getInstancia().alquilar(this, unVehiculo, fechaInicio, fechaFin);
         vehiculosAlquilados.add(unVehiculo);
     }
 
